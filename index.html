@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Website | CodingNepal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        :root {
+            --white-color: #fff;
+            --dark-color: #252525;
+            --primary-color: #ab3b14;
+            --secondary-color: #f3961c;
+            --light-pink-color: #ffaf45;
+            --medium-gray-color: #ccc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        img {
+            width: 100%;
+        }
+
+        .section-content {
+            margin: 0 auto;
+            padding: 0 20px;
+            max-width: 1300px;
+        }
+
+        .section-title {
+            text-align: center;
+            padding: 60px 0 100px;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 80px;
+            height: 5px;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 8px;
+            background: #f3961c;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            z-index: 5;
+            background: #ab3b14;
+        }
+
+        header .navbar {
+            display: flex;
+            padding: 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar .nav-logo .logo-text {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .navbar .nav-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .navbar .nav-menu .nav-link {
+            padding: 10px 18px;
+            color: #fff;
+            font-weight: 500;
+            background: #f3961c;
+            border-radius: 30px;
+            transition: 0.3s ease;
+        }
+
+        .navbar .nav-menu .nav-link:hover {
+            color: #ab3b14;
+            background: #ffaf45;
+        }
+
+        .navbar :where(#menu-close-button, #menu-open-button) {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: #ab3b14;
+        }
+
+        .hero-section .section-content {
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            color: #fff;
+            justify-content: space-between;
+        }
+
+        .hero-section .hero-details .title {
+            font-size: 2.3rem;
+            color: #fff;
+            font-family: "Miniver", sans-serif;
+        }
+
+        .hero-section .hero-details .subtitle {
+            margin: 8px 0;
+            max-width: 70%;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-section .hero-details .description {
+            max-width: 70%;
+            margin: 24px 0 40px;
+            font-size: 1rem;
+        }
+
+        .hero-section .hero-details .buttons {
+            display: flex;
+            gap: 23px;
+        }
+
+        .hero-section .hero-details .button {
+            padding: 10px 26px;
+            border: 2px solid transparent;
+            color: #ab3b14;
+            border-radius: 30px;
+            background: #f3961c;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .hero-section .hero-details .button:hover,
+        .hero-section .hero-details .contact-us {
+            color: #fff;
+            border-color: #fff;
+            background: transparent;
+        }
+
+        .hero-section .hero-details .contact-us:hover {
+            color: #ab3b14;
+            border-color: #f3961c;
+            background: #f3961c;
+        }
+
+        .hero-section .hero-image-wrapper {
+            max-width: 500px;
+            margin-right: 30px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 120px 0;
+            background: #ffaf45;
+        }
+
+        .about-section .section-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .about-section .about-image-wrapper .about-image {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .about-section .about-details .section-title {
+            padding: 0;
+        }
+
+        .about-section .about-details {
+            max-width: 50%;
+        }
+
+        .about-section .about-details .text {
+            line-height: 30px;
+            margin: 50px 0 30px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .about-section .social-link-list {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .about-section .social-link-list .social-link {
+            color: #ab3b14;
+            font-size: 1.2rem;
+            transition: 0.2s ease;
+        }
+
+        .about-section .social-link-list .social-link:hover {
+            color: #f3961c;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            color: #fff;
+            background: #252525;
+            padding: 50px 0 100px;
+        }
+
+        .menu-section .menu-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 110px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-section .menu-list .menu-item {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            justify-content: space-between;
+            width: calc(100% / 3 - 110px);
+        }
+
+        .menu-section .menu-list .menu-item .menu-image {
+            max-width: 83%;
+            aspect-ratio: 1;
+            margin-bottom: 15px;
+            object-fit: contain;
+        }
+
+        .menu-section .menu-list .menu-item .name {
+            margin: 12px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .menu-section .menu-list .menu-item .text {
+            font-size: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 50px 0 100px;
+            background: #ffaf45;
+        }
+
+        .testimonials-section .slider-wrapper {
+            overflow: hidden;
+            margin: 0 60px 50px;
+        }
+
+        .testimonials-section .testimonial {
+            user-select: none;
+            display: flex;
+            padding: 35px;
+            text-align: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .testimonials-section .testimonial .user-image {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 50px;
+            border-radius: 50%;
+        }
+
+        .testimonials-section .testimonial .name {
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .testimonials-section .testimonial .feedback {
+            line-height: 25px;
+            font-style: italic;
+        }
+
+        .testimonials-section .swiper-pagination-bullet {
+            width: 15px;
+            height: 15px;
+            opacity: 1;
+            background: #f3961c;
+        }
+
+        .testimonials-section .swiper-slide-button {
+            color: #f3961c;
+            transition: 0.3s ease;
+        }
+
+        .testimonials-section .swiper-slide-button:hover {
+            color: #ab3b14;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 50px 0 100px;
+        }
+
+        .gallery-section .gallery-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .gallery-section .gallery-list .gallery-item {
+            overflow: hidden;
+            border-radius: 8px;
+            width: 400px;
+            height: 400px;
+        }
+
+        .gallery-section .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
+            transition: 0.3s ease;
+        }
+
+        .gallery-section .gallery-item:hover img {
+            transform: scale(1.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 50px 0 100px;
+            background: #ffaf45;
+        }
+
+        .contact-section .section-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .contact-section .contact-info-list .contact-info {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            align-items: center;
+        }
+
+        .contact-section .contact-info-list .contact-info i {
+            color: #ab3b14;
+            font-size: 1.2rem;
+        }
+
+        .contact-section .contact-form {
+            max-width: 80%;
+            width: 100%;
+            background: linear-gradient(135deg, #ffaf45, #f3961c);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ab3b14;
+        }
+
+        .contact-section .contact-form .form-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px;
+            outline: none;
+            margin-bottom: 16px;
+            background: #fff;
+            border-radius: 10px;
+            border: 2px solid #ccc;
+            font-size: 1rem;
+            transition: 0.3s ease;
+        }
+
+        .contact-section .contact-form .form-input:focus {
+            border-color: #f3961c;
+            box-shadow: 0 0 10px rgba(243, 150, 28, 0.5);
+        }
+
+        .contact-section .contact-form textarea.form-input {
+            height: 120px;
+            padding: 12px 15px;
+            resize: vertical;
+        }
+
+        .contact-section .contact-form .submit-button {
+            padding: 12px 30px;
+            margin: 20px auto 0;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ab3b14, #f3961c);
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(171, 59, 20, 0.3);
+            transition: 0.3s ease;
+            display: block;
+            cursor: pointer;
+        }
+
+        .contact-section .contact-form .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(171, 59, 20, 0.4);
+            background: linear-gradient(135deg, #f3961c, #ab3b14);
+        }
+
+        .contact-section .contact-form .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status-message.success {
+            background: #4caf50;
+            color: white;
+            display: block;
+        }
+
+        .status-message.error {
+            background: #f44336;
+            color: white;
+            display: block;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            padding: 20px 0;
+            background: #252525;
+        }
+
+        .footer-section .section-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-section :where(.copyright-text, .social-link, .policy-link) {
+            color: #fff;
+            transition: 0.2s ease;
+        }
+
+        .footer-section .social-link-list {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-section .social-link-list .social-link {
+            font-size: 1rem;
+        }
+
+        .footer-section .social-link-list .social-link:hover,
+        .footer-section .policy-text .policy-link:hover {
+            color: #f3961c;
+        }
+
+        .footer-section .policy-text .policy-link {
+            margin: 0 5px;
+            color: #fff;
+        }
+
+        .footer-section .policy-text .separator {
+            margin: 0 5px;
+        }
+
+        /* Gallery Responsive Design */
+        @media screen and (min-width: 1200px) {
+            .gallery-section .gallery-list .gallery-item {
+                width: calc(100% / 3 - 27px);
+            }
+        }
+
+        @media screen and (max-width: 1199px) and (min-width: 768px) {
+            .gallery-section .gallery-list .gallery-item {
+                width: calc(100% / 2 - 20px);
+            }
+        }
+
+        /* Mobile Styles */
+        @media screen and (max-width: 900px) {
+            body.show-mobile-menu header::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100%;
+                width: 100%;
+                backdrop-filter: blur(5px);
+                background: rgba(0, 0, 0, 0.2);
+            }
+
+            .navbar :where(#menu-close-button, #menu-open-button) {
+                display: block;
+                font-size: 1.3rem;
+            }
+
+            .navbar #menu-close-button {
+                position: absolute;
+                right: 30px;
+                top: 30px;
+            }
+
+            .navbar #menu-open-button {
+                color: #fff;
+            }
+
+            .navbar .nav-menu {
+                display: flex;
+                position: fixed;
+                left: -300px;
+                top: 0;
+                width: 300px;
+                height: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 100px;
+                background: #fff;
+                transition: 0.2s ease;
+            }
+
+            body.show-mobile-menu .navbar .nav-menu {
+                left: 0;
+            }
+
+            .navbar .nav-menu .nav-link {
+                color: #252525;
+                display: block;
+                margin-top: 17px;
+                font-size: 1.3rem;
+            }
+
+            .hero-section .section-content {
+                gap: 50px;
+                text-align: center;
+                padding: 30px 20px 20px;
+                flex-direction: column-reverse;
+                justify-content: center;
+            }
+
+            .hero-section .hero-details .subtitle,
+            .hero-section .hero-details .description {
+                max-width: 100%;
+            }
+
+            .hero-section .hero-details .buttons {
+                justify-content: center;
+            }
+
+            .hero-section .hero-image-wrapper {
+                max-width: 270px;
+                margin-right: 0;
+            }
+
+            .about-section .section-content {
+                gap: 70px;
+                flex-direction: column-reverse;
+            }
+
+            .about-section .about-image-wrapper .about-image {
+                width: 100%;
+                height: 100%;
+                max-width: 250px;
+                aspect-ratio: 1;
+            }
+
+            .about-section .about-details {
+                max-width: 100%;
+            }
+
+            .menu-section .menu-list {
+                gap: 30px;
+            }
+
+            .menu-section .menu-list .menu-item {
+                width: calc(100% / 2 - 30px);
+            }
+
+            .gallery-section .gallery-list {
+                gap: 30px;
+            }
+
+            .gallery-section .gallery-list .gallery-item {
+                width: calc(100% / 2 - 30px);
+            }
+
+            .contact-section .section-content {
+                align-items: center;
+                flex-direction: column-reverse;
+            }
+
+            .contact-section .contact-form {
+                max-width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 640px) {
+            .menu-section .menu-list {
+                gap: 60px;
+            }
+
+            .menu-section .menu-list .menu-item,
+            .gallery-section .gallery-list .gallery-item {
+                width: 100%;
+            }
+
+            .testimonials-section .slider-wrapper {
+                margin: 0 0 30px;
+            }
+
+            .testimonials-section .swiper-slide-button {
+                display: none;
+            }
+
+            .footer-section .section-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar section-content">
+            <a href="#" class="nav-logo">
+                <h1 class="logo-text">Coffee</h1>
+            </a>
+            <ul class="nav-menu">
+                <button id="menu-close-button" class="fas fa-times"></button>
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#menu" class="nav-link">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#testimonials" class="nav-link">Testimonials</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <button id="menu-open-button" class="fas fa-bars"></button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="section-content">
+                <div class="hero-details">
+                    <h2 class="title">Best Coffee</h2>
+                    <h3 class="subtitle">Make your day great with our special coffee</h3>
+                    <p class="description">Welcome to our coffee paradise, where every bean tells a story and every cup sparks joy</p>
+                    <div class="buttons">
+                        <a href="#menu" class="button order-now">Order Now</a>
+                        <a href="#contact" class="button contact-us">Contact Us</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="coffee.jpg" alt="Coffee Cup" style="object-fit: cover; height: auto;">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="section-content">
+                <div class="about-image-wrapper" >
+                    <img src="coffee.jpg" alt="About Coffee" class="about-image" >
+                </div>
+                <div class="about-details">
+                    <h2 class="section-title">About Us</h2>
+                    <p class="text">At Coffee House in Berndorf, Germany, we pride ourselves on being a go-to destination for coffee lovers and conversation seekers alike. We're dedicated to providing an exceptional coffee experience in a cozy and inviting atmosphere, where guests can relax, unwind, and enjoy their time in comfort.</p>
+                    <div class="social-link-list">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="section-content">
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=300" alt="Hot Beverages" class="menu-image"/>
+                        <div class="menu-details">
+                            <h3 class="name">Hot Beverages</h3>
+                            <p class="text">Wide range of steaming hot coffee to make you fresh and light.</p>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=300" alt="Cold Beverages" class="menu-image"/>
+                        <div class="menu-details">
+                            <h3 class="name">Cold Beverages</h3>
+                            <p class="text">Cream and frothy cold coffee to make you cool.</p>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=300" alt="Refreshment" class="menu-image"/>
+                        <div class="menu-details">
+                            <h3 class="name">Refreshment</h3>
+                            <p class="text">Fruit and icy refreshing drink to make you feel refresh.</p>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300" alt="Special Combos" class="menu-image"/>
+                        <div class="menu-details">
+                            <h3 class="name">Special Combos</h3>
+                            <p class="text">Your favorite eating and drinking combinations.</p>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=300" alt="Dessert" class="menu-image"/>
+                        <div class="menu-details">
+                            <h3 class="name">Dessert</h3>
+                            <p class="text">Satiate your palate and take you on a culinary treat.</p>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=300" alt="Burger & French Fries" class="menu-image"/>
+                        <div class="menu-details">
+                            <h3 class="name">Burger & French Fries</h3>
+                            <p class="text">Quick bites to satisfy your small size hunger.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section" id="testimonials">
+            <h2 class="section-title">Testimonials</h2>
+            <div class="section-content">
+                <div class="slider-container">
+                    <div class="slider-wrapper swiper">
+                        <ul class="testimonials-list swiper-wrapper">
+                            <li class="testimonial swiper-slide">
+                                <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="User" class="user-image">
+                                <h3 class="name">Sarah Johnson</h3>
+                                <i class="feedback">"Loved the French roast. Perfectly balanced and rich, will order again!"</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="User" class="user-image">
+                                <h3 class="name">James Wilson</h3>
+                                <i class="feedback">"Great espresso blend! Smooth and bold flavor. Fast shipping too!"</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="User" class="user-image">
+                                <h3 class="name">Michael Brown</h3>
+                                <i class="feedback">"Fantastic mocha flavor. Fresh and aromatic. Quick shipping!"</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="https://randomuser.me/api/portraits/women/4.jpg" alt="User" class="user-image">
+                                <h3 class="name">Emily Harris</h3>
+                                <i class="feedback">"Excellent quality! Fresh beans and quick delivery. Highly recommend."</i>
+                            </li>
+                            <li class="testimonial swiper-slide">
+                                <img src="https://randomuser.me/api/portraits/men/5.jpg" alt="User" class="user-image">
+                                <h3 class="name">Anthony Thompson</h3>
+                                <i class="feedback">"Best decaf I've tried! Smooth and flavorful. Arrived promptly."</i>
+                            </li>
+                        </ul>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-prev swiper-slide-button"></div>
+                        <div class="swiper-button-next swiper-slide-button"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section" id="gallery">
+            <h2 class="section-title">Gallery</h2>
+            <div class="section-content">
+                <ul class="gallery-list">
+                    <li class="gallery-item">
+                        <img src="gallery1.jpg" alt="Gallery Image 1">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="gallery2.jpg" alt="Gallery Image 2">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="gallery3.jpg" alt="Gallery Image 3">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="gallery4.jpg" alt="Gallery Image 4">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="gallery5.jpg" alt="Gallery Image 5">
+                    </li>
+                    <li class="gallery-item">
+                        <img src="gallery6.jpg" alt="Gallery Image 6">
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="section-content">
+                <ul class="contact-info-list">
+                    <li class="contact-info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p>123 Campsite Avenue, Wilderness, CA 98765</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-envelope"></i>
+                        <p>info@coffeeshopwebsite.com</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-phone"></i>
+                        <p>(123) 456-7898</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-clock"></i>
+                        <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-clock"></i>
+                        <p>Saturday: 10:00 AM - 3:00 PM</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-clock"></i>
+                        <p>Sunday: Closed</p>
+                    </li>
+                    <li class="contact-info">
+                        <i class="fa-solid fa-globe"></i>
+                        <p>www.coffeeshopwebsite.com</p>
+                    </li>
+                </ul>
+
+                <form id="contact-form" class="contact-form">
+                    <input type="text" name="from_name" placeholder="Your name" class="form-input" required>
+                    <input type="email" name="from_email" placeholder="Your email" class="form-input" required>
+                    <input type="text" name="phone" placeholder="Your phone number (optional)" class="form-input">
+                    <textarea name="message" placeholder="Your message" class="form-input" required></textarea>
+                    <input type="hidden" name="to_email" value="info@coffeeshopwebsite.com">
+                    <input type="hidden" name="reply_to" id="reply_to">
+                    <input type="hidden" name="current_date" id="current_date">
+                    <input type="hidden" name="current_time" id="current_time">
+                    <button type="submit" class="submit-button">Send Message</button>
+                    <div id="status-message" class="status-message"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="footer-section">
+            <div class="section-content">
+                <p class="copyright-text">© 2024 Coffee Shop</p>
+                <div class="social-link-list">
+                    <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+                <p class="policy-text">
+                    <a href="#" class="policy-link">Privacy Policy</a>
+                    <span class="separator">•</span>
+                    <a href="#" class="policy-link">Refund Policy</a>
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize EmailJS with your Public Key
+        (function() {
+            emailjs.init("yDRWZ-uDlmRdZRbFs");
+        })();
+
+        // Mobile Menu Toggle
+        const menuOpenButton = document.querySelector("#menu-open-button");
+        const menuCloseButton = document.querySelector("#menu-close-button");
+        const navLinks = document.querySelectorAll(".nav-menu .nav-link");
+
+        menuOpenButton.addEventListener("click", () => {
+            document.body.classList.toggle("show-mobile-menu");
+        });
+
+        menuCloseButton.addEventListener("click", () => {
+            document.body.classList.remove("show-mobile-menu");
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                document.body.classList.remove("show-mobile-menu");
+            });
+        });
+
+        // Initialize Swiper for Testimonials
+        const swiper = new Swiper('.slider-wrapper', {
+            loop: true,
+            grabCursor: true,
+            spaceBetween: 25,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 1
+                },
+                768: {
+                    slidesPerView: 2
+                },
+                1024: {
+                    slidesPerView: 3
+                }
+            }
+        });
+
+        // Handle Contact Form Submission with EmailJS
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitButton = this.querySelector('.submit-button');
+            const statusMessage = document.getElementById('status-message');
+            
+            // Get current date and time
+            const now = new Date();
+            const dateOptions = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const timeOptions = { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: true 
+            };
+            
+            const currentDate = now.toLocaleDateString('en-US', dateOptions);
+            const currentTime = now.toLocaleTimeString('en-US', timeOptions);
+            
+            // Set hidden fields
+            document.getElementById('current_date').value = currentDate;
+            document.getElementById('current_time').value = currentTime;
+            document.getElementById('reply_to').value = document.querySelector('input[name="from_email"]').value;
+            
+            // Disable button and show loading state
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+            statusMessage.style.display = 'none';
+            
+            // Send email using EmailJS
+            emailjs.sendForm('service_zxtu7xp', 'template_5xs70f4', this)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    
+                    // Show success message
+                    statusMessage.textContent = 'Message sent successfully! We will get back to you soon.';
+                    statusMessage.className = 'status-message success';
+                    
+                    // Reset form
+                    document.getElementById('contact-form').reset();
+                    
+                    // Reset button
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Send Message';
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        statusMessage.style.display = 'none';
+                    }, 5000);
+                    
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    
+                    // Show error message
+                    statusMessage.textContent = 'Failed to send message. Please try again.';
+                    statusMessage.className = 'status-message error';
+                    
+                    // Reset button
+                    submitButton.disabled = false;
+                    submitButton.textContent = 'Send Message';
+                    
+                    // Hide message after 5 seconds
+                    setTimeout(() => {
+                        statusMessage.style.display = 'none';
+                    }, 5000);
+                });
+        });
+    </script>
+</body>
+</html>
